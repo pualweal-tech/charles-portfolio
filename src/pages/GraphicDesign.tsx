@@ -8,10 +8,14 @@ import {
 
 type GraphicDesignProps = {
   enabled: boolean
+  initialSection?: PortfolioSection
 }
 
-export default function GraphicDesign({ enabled }: GraphicDesignProps) {
-  const [active, setActive] = useState<PortfolioSection>(DEFAULT_SECTION)
+export default function GraphicDesign({
+  enabled,
+  initialSection = DEFAULT_SECTION,
+}: GraphicDesignProps) {
+  const [active, setActive] = useState<PortfolioSection>(initialSection)
   const activeRef = useRef(active)
   const scrollerRef = useRef<HTMLDivElement>(null)
 
@@ -21,9 +25,9 @@ export default function GraphicDesign({ enabled }: GraphicDesignProps) {
 
   useEffect(() => {
     if (!enabled) return
-    setActive(DEFAULT_SECTION)
+    setActive(initialSection)
     scrollerRef.current?.scrollTo({ top: 0 })
-  }, [enabled])
+  }, [enabled, initialSection])
 
   const goTo = useCallback((next: PortfolioSection) => {
     if (activeRef.current === next) return

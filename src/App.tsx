@@ -9,7 +9,8 @@ import VibeCoding from './pages/VibeCoding'
 import type { View } from './types'
 
 export default function App() {
-  const [view, setView] = useState<View>('home')
+  const [openPoster] = useState(() => window.location.hash === '#poster')
+  const [view, setView] = useState<View>(openPoster ? 'graphic' : 'home')
 
   const goHome = useCallback(() => setView('home'), [])
   const goGraphic = useCallback(() => setView('graphic'), [])
@@ -49,7 +50,10 @@ export default function App() {
         aria-hidden={view !== 'graphic'}
         inert={view !== 'graphic'}
       >
-        <GraphicDesign enabled={view === 'graphic'} />
+        <GraphicDesign
+          enabled={view === 'graphic'}
+          initialSection={openPoster ? 'poster' : undefined}
+        />
       </section>
       <section
         className="space-graphic"
